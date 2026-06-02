@@ -1,0 +1,124 @@
+/* responsive.css — breakpoint tuning for the calculator */
+
+/* Extra small phones: tighten spacing and shrink the current text further */
+@media (max-width: 360px) {
+  .calculator {
+    border-radius: 18px;
+  }
+
+  .display {
+    min-height: 110px;
+    padding: 14px;
+  }
+
+  .current {
+    font-size: 32px;
+  }
+
+  .history {
+    font-size: 13px;
+  }
+
+  button {
+    padding: 12px 0;
+    font-size: 17px;
+    min-height: 42px;
+  }
+
+  .keys {
+    gap: 8px;
+  }
+
+  .hint {
+    font-size: 11px;
+  }
+}
+
+/* Standard phones and up: keep current sizing comfortable */
+@media (min-width: 361px) and (max-width: 600px) {
+  .calculator {
+    max-width: 360px;
+  }
+}
+
+/* Tablets / small laptops: let the calculator breathe a bit */
+@media (min-width: 601px) and (max-width: 900px) {
+  .calculator {
+    max-width: 420px;
+  }
+
+  .current {
+    font-size: 46px;
+  }
+}
+
+/* Larger screens: cap the calculator width and lift it visually */
+@media (min-width: 901px) {
+  body {
+    padding: 32px;
+  }
+
+  .calculator {
+    max-width: 420px;
+  }
+
+  .display {
+    min-height: 150px;
+  }
+
+  .current {
+    font-size: 48px;
+  }
+
+  button {
+    padding: 20px 0;
+    font-size: 21px;
+  }
+}
+
+/* Touch / coarse pointer devices: bigger tap targets, no hover lift */
+@media (hover: none) and (pointer: coarse) {
+  button:hover {
+    background: var(--number, #334155);
+  }
+  button.op:hover {
+    background: var(--operator, #f59e0b);
+  }
+  button.util:hover {
+    background: var(--utility, #64748b);
+    color: var(--text);
+  }
+  button.eq:hover {
+    background: var(--equals, #10b981);
+  }
+
+  button {
+    min-height: 52px;
+  }
+}
+
+/* Reduced motion: drop the press animation */
+@media (prefers-reduced-motion: reduce) {
+  button {
+    transition: none;
+  }
+  button:active {
+    transform: none;
+  }
+}
+
+/* Short viewports (landscape phones): keep the calculator visible */
+@media (max-height: 600px) and (orientation: landscape) {
+  body {
+    padding: 12px;
+  }
+  .display {
+    min-height: 90px;
+  }
+  .current {
+    font-size: 32px;
+  }
+  .hint {
+    display: none;
+  }
+}

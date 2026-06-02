@@ -1,0 +1,103 @@
+/* calculator.css — display and key visuals */
+
+.display {
+  background: rgba(0, 0, 0, 0.35);
+  border: 1px solid var(--panel-border);
+  border-radius: var(--radius-lg);
+  padding: clamp(16px, 4vw, 22px) clamp(16px, 4vw, 20px);
+  min-height: 130px;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  align-items: flex-end;
+  margin-bottom: var(--gap-xl);
+  overflow: hidden;
+}
+
+.history {
+  width: 100%;
+  color: var(--muted);
+  font-size: clamp(14px, 3.8vw, 16px);
+  min-height: 22px;
+  text-align: right;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.current {
+  width: 100%;
+  color: var(--text);
+  font-size: clamp(28px, 9vw, 44px);
+  font-weight: 500;
+  text-align: right;
+  line-height: 1.1;
+  margin-top: 6px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.keys {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: var(--gap-md);
+}
+
+button {
+  border: none;
+  border-radius: var(--radius-md);
+  padding: clamp(14px, 3.5vw, 18px) 0;
+  font-size: clamp(16px, 4.5vw, 20px);
+  font-weight: 500;
+  color: var(--text);
+  background: var(--number, #334155);
+  cursor: pointer;
+  transition: transform 0.05s ease, background 0.15s ease,
+    box-shadow 0.15s ease;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+  box-shadow: 0 4px 0 rgba(0, 0, 0, 0.25);
+  min-height: 44px; /* touch target */
+}
+
+button:hover {
+  background: var(--number-hover, #475569);
+}
+button:active {
+  transform: translateY(2px);
+  box-shadow: 0 2px 0 rgba(0, 0, 0, 0.25);
+}
+
+button.op {
+  background: var(--operator, #f59e0b);
+  color: #1f2937;
+  font-weight: 600;
+}
+button.op:hover {
+  background: var(--operator-hover, #fbbf24);
+}
+button.op.active {
+  background: #fde68a;
+}
+
+button.util {
+  background: var(--utility, #64748b);
+}
+button.util:hover {
+  background: var(--utility-hover, #94a3b8);
+  color: #111827;
+}
+
+button.eq {
+  background: var(--equals, #10b981);
+  color: #052e1a;
+  font-weight: 700;
+}
+button.eq:hover {
+  background: var(--equals-hover, #34d399);
+}
+
+button.span-2 {
+  grid-column: span 2;
+}
